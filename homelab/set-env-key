@@ -1,0 +1,12 @@
+#!/bin/sh
+# usage: echo VALUE | set-env-key.sh NAME   -> upserts NAME=VALUE in .env (root-only) and restarts the toolbox
+set -e
+cd /opt/mcp-toolbox
+NAME="$1"; read -r VAL
+[ -n "$NAME" ] && [ -n "$VAL" ] || { echo "missing name or value"; exit 1; }
+touch .env; cp .env .env.bak; chmod 600 .env.bak
+{ grep -v "^${NAME}=" .env || true; printf '%s=%s\n' "$NAME" "$VAL"; } > .env.tmp
+chmod 600 .env.tmp; mv .env.tmp .env
+docker compose up -d --force-recreate >/dev/null 2>&1
+[ -d /opt/mcp-zepp ] && (cd /opt/mcp-zepp && docker compose -f compose.homelab.yaml up -d --force-recreate >/dev/null 2>&1)  # zepp shares the toolbox network namespace
+echo "Saved ${NAME} and restarted the toolbox."

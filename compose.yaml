@@ -1,0 +1,16 @@
+services:
+  mcp-toolbox:
+    build: .
+    image: mcp-toolbox:local
+    container_name: mcp-toolbox
+    restart: unless-stopped
+    # Loopback only: the Cloudflare tunnel and Tailscale Serve are the only ways in.
+    ports:
+      - "127.0.0.1:8010:8010"
+    env_file:
+      - path: .env
+        required: false
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g

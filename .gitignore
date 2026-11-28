@@ -1,0 +1,9 @@
+# Secrets and local state never go in git
+.env
+.env.*
+!.env.example
+data/
+backup-*/
+._*
+.DS_Store
+__pycache__/

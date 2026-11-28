@@ -1,0 +1,3 @@
+{
+  "zepp": { "url": "http://127.0.0.1:8788/mcp", "secret_env": "ZEPP_MCP_SECRET" }
+}

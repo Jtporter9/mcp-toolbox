@@ -1,0 +1,18 @@
+# Homelab: private Zepp MCP backend for Toolbox. No published port.
+# It listens on 127.0.0.1:8788 inside Toolbox's network namespace, so only Toolbox can reach it.
+# After rebuilding mcp-toolbox, run: docker compose -f compose.homelab.yaml up -d --force-recreate
+services:
+  mcp-zepp:
+    build:
+      context: .
+      dockerfile: Dockerfile.homelab
+    image: mcp-zepp:c26680e
+    container_name: mcp-zepp
+    network_mode: "container:mcp-toolbox"
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 768m
+    restart: unless-stopped
