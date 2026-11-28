@@ -53,3 +53,7 @@ printf '%s\n' "$VALUE" | ssh <server> /usr/local/sbin/set-env-key NAME
 
 - **421 errors:** the DNS-rebinding guard rejects Host headers that aren't listed in `ALLOWED_HOSTS`.
 - **Zepp:** it shares the toolbox's network namespace, so recreate it after every toolbox recreate. `deploy.sh` and `set-env-key` both do this.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The optional Zepp backend is a separate project ([aryarfani/zepp-cloud-mcp](https://github.com/aryarfani/zepp-cloud-mcp)) under its own AGPL-3.0 license and isn't included here.
